@@ -2264,9 +2264,28 @@ a.social-icon:focus-visible {
   }
 
   body.nav-open .site-header {
-    background: var(--paper);
+    height: 100vh;
+    height: 100dvh;
+    z-index: 1000;
+    isolation: isolate;
+    background: #f9f9f9;
     color: var(--ink);
     border-bottom-color: var(--line);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  body.nav-open .site-header .brand,
+  body.nav-open .site-header .nav-toggle {
+    position: relative;
+    z-index: 2;
+  }
+
+  body.nav-open .site-header .site-nav.is-open {
+    z-index: 1;
+    background: #f9f9f9;
+    color: var(--ink);
+    opacity: 1;
   }
 
   body.nav-open .site-header .brand,
