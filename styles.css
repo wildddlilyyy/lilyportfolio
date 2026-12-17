@@ -2263,6 +2263,25 @@ a.social-icon:focus-visible {
     display: block;
   }
 
+  body.nav-open .site-header {
+    background: var(--paper);
+    color: var(--ink);
+    border-bottom-color: var(--line);
+  }
+
+  body.nav-open .site-header .brand,
+  body.nav-open .site-header .site-nav {
+    text-shadow: none;
+  }
+
+  body.nav-open .site-header .nav-toggle {
+    border-color: var(--line);
+  }
+
+  body.nav-open .site-header .nav-toggle span {
+    background: var(--ink);
+  }
+
   .site-nav {
     position: fixed;
     top: var(--header-height);
@@ -2274,6 +2293,10 @@ a.social-icon:focus-visible {
     flex-direction: column;
     gap: 0;
     padding: 20px;
+    /* Keep the panel full-height when header backdrop-filter contains fixed children. */
+    height: calc(100vh - var(--header-height));
+    height: calc(100dvh - var(--header-height));
+    overflow-y: auto;
     background: var(--paper);
     color: var(--muted);
     font-size: 1.05rem;
